@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>43 AI</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#101713;--panel:#19231d;--green:#80d9a1;--muted:#91a096;--line:#ffffff12}
+body{margin:0;background:var(--bg);color:#f5f7f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+.app{max-width:760px;margin:auto;padding-bottom:100px}
+header{padding:25px 22px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:var(--green)}
+.avatar{width:42px;height:42px;border-radius:50%;background:#294936;display:grid;place-items:center;color:var(--green);font-weight:bold}
+main{padding:10px 20px}
+.greeting{color:var(--muted);font-size:14px}
+h1{font-size:29px;letter-spacing:-1px;margin:7px 0 24px}
+h2{font-size:19px;letter-spacing:-.4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:19px;margin-bottom:15px}
+.hero{background:linear-gradient(135deg,#203d2c,#17251d 70%);padding:23px}
+.hero small{color:#b4d9bf}
+.hero h2{font-size:24px;line-height:1.3;margin:12px 0}
+.hero p{color:#bdcfc2;font-size:14px;line-height:1.5}
+.btn{border:0;border-radius:14px;padding:13px 17px;background:var(--green);color:#102017;font-weight:700;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px}
+.stat-icon{font-size:20px}
+.stat strong{display:block;font-size:25px;margin:12px 0 5px}
+.muted{color:var(--muted);font-size:13px}
+.green{color:var(--green)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
+.section-title h2{margin:0}
+.activity{height:115px;display:flex;align-items:end;gap:9px;padding-top:15px}
+.bar{flex:1;background:linear-gradient(#80d9a1,#315e42);border-radius:7px 7px 3px 3px;min-height:15px}
+.bar:nth-child(2n){opacity:.6}
+.item{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item-icon{width:43px;height:43px;border-radius:15px;background:#293b30;display:grid;place-items:center;font-size:19px}
+.item-info{flex:1}
+.item-info b{font-size:14px}
+.item-info p{margin:5px 0 0;color:var(--muted);font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#141d18ed;backdrop-filter:blur(22px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:#849188;font-size:11px;display:grid;gap:5px;justify-items:center;cursor:pointer}
+nav button span{font-size:21px}
+nav button.active{color:var(--green)}
+.page{display:none}
+.page.active{display:block}
+input,textarea{width:100%;padding:15px;background:#101a14;border:1px solid var(--line);border-radius:14px;color:white;margin:8px 0;outline:none}
+textarea{min-height:110px;resize:vertical}
+.wide{width:100%;margin-top:8px}
+.message{background:#243a2c;border-radius:17px;padding:15px;line-height:1.5;margin-top:15px;white-space:pre-wrap}
+.tag{font-size:11px;background:#294936;color:var(--green);padding:6px 10px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="logo">43<span> AI</span></div>
+ <div class="avatar">43</div>
+</header>
+<main>
+
+<div class="page active" id="home">
+ <div class="greeting">ПОНЕДЕЛЬНИК · ВАШ БИЗНЕС</div>
+ <h1>Главная 👋</h1>
+ <div class="card hero">
+  <small>✦ ВАШ ИИ-ПОМОЩНИК</small>
+  <h2>Больше порядка.<br>Меньше рутины.</h2>
+  <p>Управляйте заявками, клиентами и продажами в одном месте.</p>
+  <button class="btn" onclick="openPage('ai')">Открыть помощника →</button>
+ </div>
+ <div class="section-title"><h2>Обзор</h2><span class="muted">Этот месяц</span></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-icon">📩</div><strong id="total">0</strong><span class="muted">Заявки</span></div>
+  <div class="stat"><div class="stat-icon">👥</div><strong id="clientsCount">0</strong><span class="muted">Клиенты</span></div>
+  <div class="stat"><div class="stat-icon">₽</div><strong>—</strong><span class="muted">Выручка</span></div>
+  <div class="stat"><div class="stat-icon">✦</div><strong>AI</strong><span class="muted">Ассистент</span></div>
+ </div>
+ <div class="section-title"><h2>Активность</h2><span class="muted">Неделя</span></div>
+ <div class="card">
+  <div class="activity">
+   <div class="bar" style="height:35%"></div>
+   <div class="bar" style="height:65%"></div>
+   <div class="bar" style="height:45%"></div>
+   <div class="bar" style="height:85%"></div>
+   <div class="bar" style="height:55%"></div>
+   <div class="bar" style="height:100%"></div>
+   <div class="bar" style="height:70%"></div>
+  </div>
+  <div class="muted">Демонстрационный график</div>
+ </div>
+</div>
+
+<div class="page" id="requests">
+ <div class="greeting">УПРАВЛЕНИЕ БИЗНЕСОМ</div>
+ <h1>Заявки</h1>
+ <div class="card">
+  <h2>Новая заявка</h2>
+  <input id="name" placeholder="Имя клиента">
+  <input id="details" placeholder="Описание заказа">
+  <button class="btn wide" onclick="addRequest()">+ Добавить заявку</button>
+ </div>
+ <div class="section-title"><h2>Все заявки</h2></div>
+ <div id="requestList" class="card muted">Пока заявок нет.</div>
+</div>
+
+<div class="page" id="clients">
+ <div class="greeting">ВАША КЛИЕНТСКАЯ БАЗА</div>
+ <h1>Клиенты</h1>
+ <div class="card">
+  <h2>Клиенты</h2>
+  <p class="muted">Здесь будут собираться контакты и история обращений.</p>
+  <div id="clientList"></div>
+ </div>
+</div>
+
+<div class="page" id="ai">
+ <div class="greeting">ВАШ ИНТЕЛЛЕКТУАЛЬНЫЙ ПОМОЩНИК</div>
+ <h1>43 AI ✦</h1>
+ <div class="card">
+  <span class="tag">ИИ-АССИСТЕНТ</span>
+  <h2>Чем помочь?</h2>
+  <p class="muted">Вставьте сообщение клиента с Avito. Подготовим подходящий ответ.</p>
+  <textarea id="question" placeholder="Например: Здравствуйте, сколько стоят два грузчика на 3 часа?"></textarea>
+  <button class="btn wide" onclick="generate()">Создать ответ →</button>
+  <div id="answer"></div>
+ </div>
+ <div class="card">
+  <h2>Возможности</h2>
+  <div class="item"><div class="item-icon">💬</div><div class="item-info"><b>Ответы клиентам</b><p>Подготовка сообщений</p></div></div>
+  <div class="item"><div class="item-icon">🧠</div><div class="item-info"><b>Анализ заявок</b><p>Помощь в оценке заказов</p></div></div>
+  <div class="item"><div class="item-icon">📊</div><div class="item-info"><b>Аналитика</b><p>Работа с показателями</p></div></div>
+ </div>
+</div>
+
+<div class="page" id="settings">
+ <div class="greeting">ПРИЛОЖЕНИЕ</div>
+ <h1>Настройки</h1>
+ <div class="card">
+  <h2>43 AI</h2>
+  <p class="muted">Версия 1.0 · Рабочая оболочка</p>
+  <div class="item"><div class="item-icon">🌙</div><div class="item-info"><b>Тёмная тема</b><p>Включена</p></div></div>
+  <div class="item"><div class="item-icon">⚙️</div><div class="item-info"><b>Настройки аккаунта</b><p>Скоро</p></div></div>
+ </div>
+</div>
+
+</main>
+<nav>
+ <button class="active" onclick="openPage('home',this)"><span>⌂</span>Главная</button>
+ <button onclick="openPage('requests',this)"><span>▤</span>Заявки</button>
+ <button onclick="openPage('clients',this)"><span>♙</span>Клиенты</button>
+ <button onclick="openPage('ai',this)"><span>✦</span>ИИ</button>
+ <button onclick="openPage('settings',this)"><span>⚙</span>Ещё</button>
+</nav>
+</div>
+<script>
+let requests=JSON.parse(localStorage.getItem('requests43')||'[]');
+function openPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button').forEach(b=>{if(b.textContent.includes('Главная'))b.classList.toggle('active',id==='home')});
+}
+function render(){
+ document.getElementById('total').textContent=requests.length;
+ document.getElementById('clientsCount').textContent=new Set(requests.map(r=>r.name)).size;
+ document.getElementById('requestList').innerHTML=requests.length?requests.map(r=>`<div class="item"><div class="item-icon">📦</div><div class="item-info"><b>${safe(r.name)}</b><p>${safe(r.details)}</p></div><span class="tag">Новая</span></div>`).join(''):'Пока заявок нет.';
+ document.getElementById('clientList').innerHTML=requests.length?requests.map(r=>`<div class="item"><div class="item-icon">👤</div><div class="item-info"><b>${safe(r.name)}</b><p>${safe(r.details)}</p></div></div>`).join(''):'<p class="muted">Клиентов пока нет.</p>';
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addRequest(){
+ let name=document.getElementById('name').value.trim(),details=document.getElementById('details').value.trim();
+ if(!name||!details){alert('Заполни оба поля');return;}
+ requests.unshift({name,details});
+ localStorage.setItem('requests43',JSON.stringify(requests));
+ document.getElementById('name').value='';
+ document.getElementById('details').value='';
+ render();
+ alert('Заявка сохранена!');
+}
+function generate(){
+ let q=document.getElementById('question').value.trim();
+ if(!q){alert('Вставь сообщение клиента');return;}
+ document.getElementById('answer').textContent='Черновик ответа:\n\nЗдравствуйте! Спасибо за обращение! С удовольствием поможем. Подскажите, пожалуйста, адрес, дату и объём работ, чтобы мы могли рассчитать стоимость.\n\nДля настоящей генерации ответов необходимо подключить ИИ-сервис.';
+}
+render();
+</script>
+</body>
+</html>
